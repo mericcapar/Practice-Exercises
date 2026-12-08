@@ -1,0 +1,9 @@
+1. Dana wanted the data cleaned in Power Query because every change I make there is saved as an Applied Step. When next month's messy export arrives, I just click Refresh and Power BI repeats all the same steps automatically. If I fixed the Excel file by hand, I would have to do all the cleaning again every month.
+
+2. If I had removed the comp rows, items sold would be too low, because those drinks were actually given to customers. Revenue would stay the same, since comp drinks cost $0. Replacing comp with 0 is more honest because it keeps the items in the count but adds nothing to revenue, which is what really happened.
+
+3. The OrderID card showed millions because Power BI adds up number columns by default, so it summed all the order numbers, which means nothing. Count would also be wrong, because an order with three items has three rows, so it would be counted three times. Count (Distinct) counts each OrderID only once, so it gives the real number of orders: 560.
+
+4. The months sorted Apr, Feb, Jan because Month Name is text, and text is sorted alphabetically. Sort by column tells Power BI to sort Month Name using the numbers in another column. I needed MonthNo because it gives each month a number (January = 1, June = 6), so the months show up in calendar order.
+
+5. The revenue card changed because Products and Sales are connected by a relationship through ProductID. When I clicked Hot Coffee, the filter flowed along that relationship from Products to Sales, so only Hot Coffee sales were counted. That is why the card showed $3,092.50 instead of the total.
