@@ -1,0 +1,29 @@
+Meric Capar - WK9 Exercise 2 - Bean & Brew Data Model - Reflection
+
+TASK 1.1 PLANNING TABLE
+Table        | Grain                   | Key                       | Type
+Sales        | one order line          | Order ID + Line Number    | Data
+Targets      | one store per month     | Store Code + Month Start  | Data
+Store        | one store (3)           | Store Code                | Lookup
+Product      | one product (15)        | Product ID                | Lookup
+Category     | one category (4)        | Category ID               | Lookup (describes Product)
+Employee     | one employee (10)       | Employee ID               | Lookup
+Date         | one day (365)           | Date                      | Lookup
+
+PREDICT, THEN RUN
+3.3 Sales to Targets directly: I predicted Many to many. Power BI offered Many to many with a warning.
+3.4 Employee to Store: I predicted 2 paths from Back Bay to Sales. Power BI gave an ambiguity error and did not save it.
+3.5 Product Count with Single: I predicted it would change by store. It stayed at 15. With Both it showed 13, 12 and 14.
+4.2 Month order: I predicted alphabetical. It was alphabetical until I used Sort by column.
+4.3 Card for Customer Rating: I predicted a sum. It showed Sum of Customer Rating 60.40. After Average it showed 4.31.
+
+REFLECTION
+1. A table is a data table when it records events or numbers we measure, not descriptions. Targets has only 17 rows, but each row is a measurable amount for a store and a month. Lookup tables describe things like stores or products. Size doesn't decide it, the content does.
+
+2. Sales and Targets have different granularity. Sales has one row per order line and Targets has one row per store per month. Store Code repeats in both tables, so a direct relationship would be many to many and the totals would be confusing. Relating both to the shared Store and Date tables lets one filter work on both.
+
+3. The filter flows from Store to Sales, but with Single direction it stops at Sales and doesn't reach Product. So Product was never filtered and always showed 15. Setting everything to Both can make big models slower and can create ambiguous paths like in Task 3.4.
+
+4. Without E00, Mobile App sales would show as a (Blank) employee, and it would be the biggest row ($2,983.30). A blank looks like an error and nobody knows what it means. "Mobile App" tells the reader exactly where the sales came from.
+
+5. A calculated column is calculated once per row and stored. Line Total works that way because it belongs to one order line. Revenue vs Target % needs totals that change with the filter (store, month, quarter), and adding up row percentages would be wrong. A measure is calculated when the visual asks for it, so it always uses the right totals.
