@@ -1,0 +1,19 @@
+let
+    Source = Csv.Document(File.Contents("C:\Users\meric\OneDrive\Desktop\Yearup\Practice-Exercises\week-10\BeanBrew_M\Pastry_Waste.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"store_code", type text}, {"item", type text}, {"baked", Int64.Type}, {"sold", Int64.Type}, {"unit_cost", type number}}),
+    #"Added Custom" = Table.AddColumn(#"Changed Type", "wasted", each [baked] - [sold])
+in
+    #"Added Custom"
+
+TASK 1.1
+The query has 4 steps: Source, Promoted Headers, Changed Type, Added Custom.
+3 commas end the first three steps. The query returns #"Added Custom" (the name after in).
+
+TASK 1.2
+A step name needs #"..." when it has a space or another special character.
+
+TASK 1.4 - Predict, then run
+Result: 26.25. With "in Wasted" it returns 7.
+My prediction: Without the comma after Baked = 48, I thought M would give a syntax error.
+Result: Right. It said "Token Comma expected". Without the comma, M reads two steps as one.
