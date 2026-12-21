@@ -1,0 +1,21 @@
+Advanced DAX Lab - Reflection
+Name: Meric Capar
+Finish time: about 50 minutes
+
+PREDICTIONS
+Task 1: I guessed 8 rows, got 7, because two East Laptop orders were grouped into one row.
+Task 2: SUM x SUM was far too much: $1,098,960 instead of $19,085.
+Task 3: The West row showed East's revenue, because CALCULATE's filter overrides the row's filter.
+Task 4: FurnitureSales had 10 rows and 8 columns, including Revenue, as I guessed.
+Task 5: East showed 100%, not 29.13%, because RLS removes other regions before ALL() runs.
+Task 6: Testing as myself showed blank visuals, because my email is not in the Security table.
+
+ISSUE I FIXED
+Security.xlsx loaded with Column1/2/3 as headers, so I used Use First Row as Headers in Power Query.
+
+REFLECTION
+1. Anyone can clear the Filters pane filter, but only the report author can change an RLS role.
+2. SUMX multiplies row by row and then adds the results; SUM on the Revenue column gives the same answer but the column takes up memory.
+3. I'd use a calculated table like SalesByRegion when the data needs to be reused, but it doesn't react to slicers.
+4. Dynamic RLS needs only one role for every manager, but someone has to keep the Security list up to date.
+5. Not really; their share of the company total should come from a separate table without RLS.
