@@ -1,0 +1,18 @@
+Date Intelligence Lab - Reflection
+Name: Meric Capar
+Finish time: about 40 minutes
+
+PREDICTIONS
+Task 1: 48 rows, one per order date.
+Task 2: 730 rows; 29 Dec 2025 is FY2026.
+Task 3: 2025 by ship date was $750 lower; one order shipped in Jan 2026.
+Task 4: Jan 2026 YTD restarted at $1,350; FYTD was bigger.
+Task 5: Revenue PY was blank for 2025; no 2024 data.
+Task 6: Active, because Ship Date is a separate table.
+
+REFLECTION
+1. It has a fiscal year and can be shared by two date columns.
+2. Missing days make YTD and prior-year numbers wrong.
+3. ALL removes the month filter; MAX finds the last day of the month.
+4. A role-playing table, so I don't need USERELATIONSHIP in every measure.
+5. In a separate Time table, because the Date table has one row per day.
