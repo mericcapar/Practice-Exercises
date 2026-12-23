@@ -1,0 +1,18 @@
+Modeling Techniques Lab - Reflection
+Name: Meric Capar
+Finish time: about 40 minutes
+
+PREDICTIONS
+Task 1: 9x5 became 5x9; rows and columns swap.
+Task 2: 4 regions x 8 columns = 32 rows.
+Task 3: Removing Total rows first would leave Attribute.2 empty, so Fill Down would have nothing to copy.
+Task 4: 4 rows, one per file, not 30 orders.
+Task 5: The region comes only from the file name.
+Task 6: South and West missed their targets.
+
+REFLECTION
+1. Transpose swaps rows and columns, Unpivot turns columns into rows, and Pivot turns rows into columns.
+2. It would show about $38,400, because the Total rows would be counted twice.
+3. None, because Unpivot Other Columns picks up new columns automatically.
+4. I write the steps once and reuse them; but if a region changes its file layout, the function can break.
+5. Because Regions filters both Sales and Targets; Sales[Region] would never filter Targets.
